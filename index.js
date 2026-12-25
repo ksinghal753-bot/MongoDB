@@ -117,7 +117,6 @@ User.deleteMany({ age: 48 })
     .catch(err => {
         console.log(err);
     });
-*/
 
 User.findByIdAndDelete("6b2ebaad9b006083c8e87885")
     .then((res) => {
@@ -126,3 +125,5 @@ User.findByIdAndDelete("6b2ebaad9b006083c8e87885")
     .catch(err => {
         console.log(err);
     });
+*/
+
