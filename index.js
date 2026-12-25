@@ -64,3 +64,31 @@ User.find({ age: { $gt: 47 } })
         console.log(err);
     });
 
+//UPDATE data
+User.updateOne( { name: "Bruce" }, { age: 49 })
+    .then((res) => {
+    console.log(res);
+    })
+    .catch(err => {
+        console.log(err);
+    });
+
+//UPDATE Many
+/*
+User.updateMany( { age: {$gt: 48 }}, { age: 55 })
+    .then((res) => {
+        console.log(res);
+    })
+    .catch(err => {
+        console.log(err);
+    });
+*/
+
+User.findOneAndUpdate({ name: "Bruce" }, { age: 35 }, { new: true }) //"new" returns modified document
+    .then((res) => {
+        console.log(res);
+    })
+    .catch(err => {
+        console.log(err);
+    });
+
