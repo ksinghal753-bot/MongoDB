@@ -24,3 +24,36 @@ const userSchema = new mongoose.Schema ({
 //creating document using Model class
 const User = mongoose.model("User", userSchema);
 
+//Inserting data 
+/*const user1 = new User({ 
+    name: "Adam", 
+    email: "adam@yahoo.in", 
+    age: 48 
+});
+const user2 = new User({ 
+    name: "Eve", 
+    email: "eve@yahoo.in", 
+    age: 48 
+});
+
+//saving the data in database
+user1.save();
+
+user2.save().then(res => {
+    console.log(res);
+}).catch(err => {
+    console.log(err);
+});
+*/
+
+//Inserting multiple data
+User.insertMany([
+    {name: "Tony", email: "tony@gmail.com", age: 50},
+    {name: "Peter", email: "peter@gmail.com", age: 30},
+    {name: "Bruce", email: "bruce@gmail.com", age: 47},
+]).then(res => {
+    console.log(res);
+});
+
+
+
