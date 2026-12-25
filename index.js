@@ -47,6 +47,7 @@ user2.save().then(res => {
 */
 
 //Inserting multiple data
+/*
 User.insertMany([
     {name: "Tony", email: "tony@gmail.com", age: 50},
     {name: "Peter", email: "peter@gmail.com", age: 30},
@@ -54,8 +55,10 @@ User.insertMany([
 ]).then(res => {
     console.log(res);
 });
+*/
 
 //FIND operation
+/*
 User.find({ age: { $gt: 47 } })
     .then((res) => {
         console.log(res);
@@ -63,8 +66,10 @@ User.find({ age: { $gt: 47 } })
     .catch(err => {
         console.log(err);
     });
+*/
 
 //UPDATE data
+/*
 User.updateOne( { name: "Bruce" }, { age: 49 })
     .then((res) => {
     console.log(res);
@@ -72,6 +77,7 @@ User.updateOne( { name: "Bruce" }, { age: 49 })
     .catch(err => {
         console.log(err);
     });
+*/
 
 //UPDATE Many
 /*
@@ -84,6 +90,7 @@ User.updateMany( { age: {$gt: 48 }}, { age: 55 })
     });
 */
 
+/*
 User.findOneAndUpdate({ name: "Bruce" }, { age: 35 }, { new: true }) //"new" returns modified document
     .then((res) => {
         console.log(res);
@@ -91,4 +98,31 @@ User.findOneAndUpdate({ name: "Bruce" }, { age: 35 }, { new: true }) //"new" ret
     .catch(err => {
         console.log(err);
     });
+*/
 
+//DELETE Operation
+/*
+User.deleteOne({ name: "Bruce" })
+    .then((res) => {
+        console.log(res);
+    })
+    .catch(err => {
+        console.log(err);
+    });
+
+User.deleteMany({ age: 48 })
+    .then((res) => {
+        console.log(res);
+    })
+    .catch(err => {
+        console.log(err);
+    });
+*/
+
+User.findByIdAndDelete("6b2ebaad9b006083c8e87885")
+    .then((res) => {
+        console.log(res);
+    })
+    .catch(err => {
+        console.log(err);
+    });
