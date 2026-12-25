@@ -27,7 +27,7 @@ const bookSchema = mongoose.Schema({
     },
     price: {
         type: Number,
-        min: 1,
+        min: [1, "Price is too low for Amazon selling"],
     },
     discount: {
         type: Number,
@@ -35,7 +35,7 @@ const bookSchema = mongoose.Schema({
     },
     category: {
         type: String,
-        enum: ["fiction", "non-fiction"];
+        enum: ["fiction", "non-fiction"],
     },
     genre: [String]
 });
@@ -72,5 +72,13 @@ book2.save()
     .catch(err => {
         console.log(err);
     });
-*/
 
+
+Book.findByIdAndUpdate("6b2ec6b824160f129bc3bc0b", { price: 500 }, { runValidators: true })
+    .then((res) => {
+        console.log(res);
+    })
+    .catch(err => {
+        console.log(err.errors);
+    });
+*/
