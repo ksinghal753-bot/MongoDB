@@ -13,3 +13,14 @@ main()
 async function main() {
     await mongoose.connect('mongodb://127.0.0.1:27017/test');
 }
+
+//Defining the schema 
+const userSchema = new mongoose.Schema ({
+    name: String,
+    email: String,
+    age: Number,
+});
+
+//creating document using Model class
+const User = mongoose.model("User", userSchema);
+
