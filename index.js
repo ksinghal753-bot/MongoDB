@@ -55,5 +55,12 @@ User.insertMany([
     console.log(res);
 });
 
-
+//FIND operation
+User.find({ age: { $gt: 47 } })
+    .then((res) => {
+        console.log(res);
+    })
+    .catch(err => {
+        console.log(err);
+    });
 
